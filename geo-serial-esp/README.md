@@ -15,7 +15,7 @@ arduino-cli upload  --fqbn esp32:esp32:esp32s3:FlashSize=8M,PartitionScheme=cust
 115200 baud、1行1リクエスト（改行終端）:
 
 - `PING` → `{"ok":true}`
-- `<lat> <lon>`（空白区切り）→ `{"lat":…,"lon":…,"quake":"1310300","quake_name":"港区","weather":…,"river":…,"volcano":…,"us":1234}`（海上・範囲外は各コードが null）
+- `<lat> <lon>`（空白区切り）→ `{"lat":…,"lon":…,"us":…,"quake":{"code":"1310300","name":"港区","region":"東京都港区"},"weather":{…},"river":{…},"volcano":{…}}`（海上・範囲外は各カテゴリが null）
 - 起動時に `{"ready":true,"device":"geo-serial-esp"}` を1行出します
 
 計算は専用タスク（スタック 96 KB）で実行します。
