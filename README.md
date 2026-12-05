@@ -78,7 +78,7 @@ arduino-cli upload --fqbn esp32:esp32:esp32s3:FlashSize=8M,PartitionScheme=custo
 
 コードは MIT ライセンスの下でライセンスされています。詳細は `LICENSE` ファイルを参照してください。
 
-データパックは気象庁の利用条件（政府標準利用規約 第 2.0 版）に従います。詳細は `NOTICE.md` を参照してください。
+データパックは気象庁の利用条件（公共データ利用規約（第 1.0 版））に従います。詳細は `NOTICE.md` を参照してください。
 
 ## 謝辞
 

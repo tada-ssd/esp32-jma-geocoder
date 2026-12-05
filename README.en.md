@@ -78,7 +78,7 @@ We use SemVer for versioning. For the versions available, see the tags on this r
 
 The code is licensed under the MIT License - see the `LICENSE` file for details.
 
-The data pack is provided under the Japan Meteorological Agency's terms of use (Government Standard Terms of Use v2.0) - see `NOTICE.md` for details.
+The data pack is provided under the Japan Meteorological Agency's terms of use (Public Data License v1.0, PDL1.0) - see `NOTICE.md` for details.
 
 ## Acknowledgments
 
