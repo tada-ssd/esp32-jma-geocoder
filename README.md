@@ -32,7 +32,7 @@ StampS3（ESP32-S3）実測：検索の平均 244 ms（warm 平均 131 ms）、�
 ## 実装メモ
 
 - 逆ジオコーダの計算は専用タスクで実行します（Web ハンドラ内では inflate の作業領域がスタックに収まらないため）。WiFi 版は計算タスクを WiFi 接続後に生成し、デコーダの作業バッファは静的確保にしています（経緯は各スケッチの README とコード内コメント）
-- スケッチ内の `geo_impl.h`、`names4.h`、`impl.h`、`test_points.h` は jma-geocoder-lite（commit 9b3c5ea）からのコピーです。デコーダの更新は姉妹リポジトリ側で行い、こちらへ再取り込みします
+- スケッチ内の `geo_impl.h`、`names4.h`、`impl.h`、`test_points.h` は jma-geocoder-lite からのコピーです（取り込み元は `decoder-source.txt` に記録）。デコーダの更新は姉妹リポジトリ側で行い、`sync_decoder.py` でこちらへ取り込みます
 
 ## データの出所と条件
 

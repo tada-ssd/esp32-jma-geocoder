@@ -1,0 +1,1 @@
+jma-geocoder-lite commit 9b3c5ea (initial vendoring)

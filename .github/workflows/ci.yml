@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the core repo (for the data pack)
+        uses: actions/checkout@v4
+        with:
+          repository: tada-ssd/jma-geocoder-lite
+          path: core
+      - name: Generate geo_data.h from the core pack
+        run: python3 setup_pack.py --from core/data/geocoder_v2.bin
+      - name: Install arduino-cli and the ESP32 core
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
+          ./bin/arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          ./bin/arduino-cli core install esp32:esp32@4.0.0 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+      - name: Compile both sketches
+        run: |
+          FQBN=esp32:esp32:esp32s3:FlashSize=8M,PartitionScheme=custom,CDCOnBoot=cdc
+          ./bin/arduino-cli compile --fqbn $FQBN geo-api-esp
+          ./bin/arduino-cli compile --fqbn $FQBN geo-serial-esp
